@@ -12,7 +12,7 @@ The AI Sunday Python Basics Project Portal is a single web page for people who a
 
 | How | What to do |
 |---|---|
-| 🌐 **Online** | Open the live portal: `https://srinipusuluri.github.io/AI_Sunday_Python_Basics_Project_Portal/` |
+| 🌐 **Online** | Open the live portal: `https://srinipusuluri.github.io/ai-python-projects-basics/` |
 | 💻 **Offline** | Download `index.html` and double-click it to open it in any modern browser |
 
 The whole portal is one self-contained `index.html` file, so you can share it, host it anywhere, or use it in a classroom without internet. Projects that call online services need internet, and so does the in-browser runner the first time it loads.
