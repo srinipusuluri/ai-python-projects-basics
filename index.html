@@ -115,7 +115,7 @@ body.light{background:#eaf0ff;color:#172642}body.light .left,body.light .content
       <pre id="codeHighlight" class="codeHighlight" aria-hidden="true"></pre>
       <textarea id="pythonEditor" class="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
      </div>
-     <div class="buttonRow"><button id="runCode" class="btn">▶ Run this code</button><button id="resetCode" class="btn secondary">↺ Reset code</button><button id="copyCode" class="btn ghost">▣ Copy code</button><button id="openColab" class="btn colabBtn">↗ Open in Google Colab</button><span id="runState" class="runState">Python runtime starts when you run.</span></div><div class="colabHelp"><b>To run in Google Colab:</b><ul><li>Click <b>Copy code</b>.</li><li>Open a new Colab notebook.</li><li>Click the first code cell.</li><li>Paste (Ctrl/Cmd + V).</li><li>Press Shift + Enter.</li><li>If you get a “No module named …” error, remove the <b>#</b> before the <b>!pip install</b> line at the top and run the cell again.</li><li>The “Open in Google Colab” button opens a fresh notebook.</li></ul></div>
+     <div class="buttonRow"><button id="runCode" class="btn">▶ Run this code</button><button id="resetCode" class="btn secondary">↺ Reset code</button><button id="copyCode" class="btn ghost">▣ Copy code</button><button id="openColab" class="btn colabBtn">↗ Open in Google Colab</button><a id="repoLink" class="btn ghost" href="#" target="_blank" rel="noopener" style="display:none;text-decoration:none">&lt;/&gt; View code on GitHub</a><span id="runState" class="runState">Python runtime starts when you run.</span></div><div class="colabHelp"><b>To run in Google Colab:</b><ul><li>Click <b>Copy code</b>.</li><li>Open a new Colab notebook.</li><li>Click the first code cell.</li><li>Paste (Ctrl/Cmd + V).</li><li>Press Shift + Enter.</li><li>If you get a “No module named …” error, remove the <b>#</b> before the <b>!pip install</b> line at the top and run the cell again.</li><li>The “Open in Google Colab” button opens a fresh notebook.</li></ul></div>
      <div class="card"><h3>Student inputs — sample values preloaded</h3><p>Sample inputs are filled in for this project. Click Run to try them immediately, or edit the values. Keep one response per line, matching the order of the <code>input()</code> prompts. File-upload projects still require you to upload the sample file in Google Colab.</p><textarea id="stdin" class="inputBox" placeholder="Enter inputs here, one per line..."></textarea></div>
      <div style="margin-top:13px"><div class="editorTitle"><strong>Program output</strong><span>CONSOLE</span></div><div id="console" class="console">Your program output will appear here after you click “Run this code”.</div></div>
      <div class="notice" id="runtimeNote">The browser runner uses Pyodide, a Python runtime in the browser. Basic Python projects run here. Projects requiring Colab file upload, audio hardware, or packages unavailable in Pyodide should be copied into Google Colab; those examples are clearly marked in the project notes.</div>
@@ -202,8 +202,16 @@ function renderList(query=""){
   b.addEventListener("click",()=>selectProject(i)); list.appendChild(b);
  });
 }
+// Repo slugs for projects that have their own GitHub repo (more are added as they are published)
+const REPO_OWNER="srinipusuluri";
+const REPO_SLUGS={1:"ai-python-01-qr-code-generator",2:"ai-python-02-password-generator"};
+function updateRepoLink(p){
+ const a=$("repoLink"), slug=REPO_SLUGS[p.number];
+ if(slug){a.href="https://github.com/"+REPO_OWNER+"/"+slug;a.style.display="";}else{a.style.display="none";a.removeAttribute("href");}
+}
 function selectProject(i){
  selected=i; const p=PROJECTS[i];
+ updateRepoLink(p);
  $("projectNumber").textContent=`PROJECT ${String(p.number).padStart(2,"0")} / 25`;
  $("projectName").textContent=p.name; $("projectShort").textContent=p.purpose;
  $("purpose").textContent=p.purpose; $("input").textContent=p.input;
