@@ -204,7 +204,7 @@ function renderList(query=""){
 }
 // Repo slugs for projects that have their own GitHub repo (more are added as they are published)
 const REPO_OWNER="srinipusuluri";
-const REPO_SLUGS={"1": "ai-python-01-qr-code-generator", "2": "ai-python-02-password-generator", "3": "ai-python-03-calculator", "4": "ai-python-04-stopwatch", "5": "ai-python-05-text-to-speech", "6": "ai-python-06-speech-to-text", "7": "ai-python-07-random-color-generator", "8": "ai-python-08-dice-simulator", "9": "ai-python-09-number-guessing-game", "10": "ai-python-10-rock-paper-scissors"};
+const REPO_SLUGS={"1": "ai-python-01-qr-code-generator", "2": "ai-python-02-password-generator", "3": "ai-python-03-calculator", "4": "ai-python-04-stopwatch", "5": "ai-python-05-text-to-speech", "6": "ai-python-06-speech-to-text", "7": "ai-python-07-random-color-generator", "8": "ai-python-08-dice-simulator", "9": "ai-python-09-number-guessing-game", "10": "ai-python-10-rock-paper-scissors", "11": "ai-python-11-expense-tracker", "12": "ai-python-12-to-do-list", "13": "ai-python-13-pdf-merger", "14": "ai-python-14-image-resizer", "15": "ai-python-15-csv-visualizer", "16": "ai-python-16-weather-application", "17": "ai-python-17-currency-converter", "18": "ai-python-18-birthday-countdown", "19": "ai-python-19-typing-speed-test", "20": "ai-python-20-email-validator", "21": "ai-python-21-file-organizer", "22": "ai-python-22-barcode-generator", "23": "ai-python-23-contact-book", "24": "ai-python-24-flashcard-quiz", "25": "ai-python-25-website-data-extractor"};
 function updateRepoLink(p){
  const a=$("repoLink"), slug=REPO_SLUGS[p.number];
  if(slug){a.href="https://github.com/"+REPO_OWNER+"/"+slug;a.style.display="";}else{a.style.display="none";a.removeAttribute("href");}
